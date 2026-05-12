@@ -1,0 +1,252 @@
+# Gradens – Bộ tách văn bản thành số điện thoại
+
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gradens - Tách Số Điện Thoại</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: url('https://images.pexels.com/photos/290595/pexels-photo-290595.jpeg') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(3px);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 950px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+      color: white;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .sub {
+      text-align: center;
+      margin-bottom: 25px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 350px;
+      resize: none;
+      border: none;
+      outline: none;
+      border-radius: 14px;
+      padding: 18px;
+      font-size: 15px;
+      background: rgba(255,255,255,0.12);
+      color: white;
+      backdrop-filter: blur(5px);
+    }
+
+    textarea::placeholder {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      outline: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.25s ease;
+    }
+
+    .extract {
+      background: #00c853;
+      color: white;
+    }
+
+    .extract:hover {
+      transform: translateY(-2px);
+      background: #00e676;
+    }
+
+    .copy {
+      background: #2962ff;
+      color: white;
+    }
+
+    .copy:hover {
+      transform: translateY(-2px);
+      background: #448aff;
+    }
+
+    .clear {
+      background: #d50000;
+      color: white;
+    }
+
+    .clear:hover {
+      transform: translateY(-2px);
+      background: #ff1744;
+    }
+
+    .count {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    footer {
+      margin-top: 25px;
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+    }
+
+    @media(max-width: 768px){
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Gradens</h1>
+    <div class="sub">Tách số điện thoại từ văn bản tự động</div>
+
+    <div class="grid">
+      <textarea id="inputText" placeholder="Dán văn bản chứa số điện thoại vào đây..."></textarea>
+
+      <textarea id="outputText" placeholder="Kết quả số điện thoại..." readonly></textarea>
+    </div>
+
+    <div class="buttons">
+      <button class="extract" onclick="extractPhones()">Tách số</button>
+      <button class="copy" onclick="copyResult()">Copy</button>
+      <button class="clear" onclick="clearAll()">Xóa</button>
+    </div>
+
+    <div class="count" id="countResult">
+      Tổng số điện thoại: 0
+    </div>
+
+    <footer>
+      Gradens © 2026
+    </footer>
+  </div>
+
+  <script>
+    function extractPhones() {
+      const text = document.getElementById('inputText').value;
+
+      // Regex số điện thoại VN
+      const regex = /(\+84|84|0)(3|5|7|8|9)[0-9]{8}\b/g;
+
+      let phones = text.match(regex) || [];
+
+      // Xóa trùng
+      phones = [...new Set(phones)];
+
+      document.getElementById('outputText').value = phones.join('\n');
+      document.getElementById('countResult').innerText = `Tổng số điện thoại: ${phones.length}`;
+    }
+
+    function copyResult() {
+      const output = document.getElementById('outputText');
+
+      if(output.value.trim() === '') {
+        alert('Không có dữ liệu để copy');
+        return;
+      }
+
+      output.select();
+      document.execCommand('copy');
+
+      alert('Đã copy danh sách số điện thoại');
+    }
+
+    function clearAll() {
+      document.getElementById('inputText').value = '';
+      document.getElementById('outputText').value = '';
+      document.getElementById('countResult').innerText = 'Tổng số điện thoại: 0';
+    }
+  </script>
+
+</body>
+</html>
+```
+
+## Cách chạy bằng GitHub Pages
+
+### 1. Tạo repository trên GitHub
+
+* Đặt tên repo tùy ý
+* Upload file `index.html`
+
+### 2. Bật GitHub Pages
+
+* Vào `Settings`
+* Chọn `Pages`
+* Source → `Deploy from a branch`
+* Branch → `main`
+* Save
+
+### 3. Truy cập web
+
+GitHub sẽ tạo link dạng:
+
+```bash
+https://ten-github.github.io/ten-repo
+```
